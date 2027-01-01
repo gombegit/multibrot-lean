@@ -1,0 +1,119 @@
+/- Actual long selected depth: native raw centered band excludes ZERO,
+then materialize SAME raw earlier prefix, derive completed
+physical contacts and obtain the final uniform VerifiedRecordData.
+All choices made before the numerical decision are retained. -/
+module
+public import GeneralMultibrot.ActualB13H4NativeReferenceOnExactStage
+public import GeneralMultibrot.ActualB13H4SelectedRawRetainedMiddle
+public import GeneralMultibrot.ActualB13H4SelectedLongZeroImpossible
+public import GeneralMultibrot.ActualB13H4NamedContactsAfterRawDecision
+public import GeneralMultibrot.ActualB13H4NamedLongFromActualContacts
+@[expose] public section
+noncomputable section
+open Set Function Filter Topology Complex unitInterval MeasureTheory
+open scoped ENNReal
+open GeneralMultibrot GeneralMultibrot.ActualALMeasuredSelection
+open GeneralMultibrot.ActualPairedPhysicalStageTower GeneralMultibrot.ActualGRBoundedTowerShift
+open GeneralMultibrot.ActualALBoundedModelCellTower GeneralMultibrot.ActualALNoncircularConstants
+open GeneralMultibrot.ActualPeriodicPhysicalFullTower GeneralMultibrot.ActualPhaseAFlowerGrowth
+open GeneralMultibrot.ActualFilledEndData GeneralMultibrot.ActualDLDoubleSewnEmbedding
+open GeneralMultibrot.ActualDLRealAttachment GeneralMultibrot.ActualJordanRingHeight
+open GeneralMultibrot.ActualDLUniformPhysicalRegistrySize GeneralMultibrot.ActualDLContextFatBundle
+open GeneralMultibrot.ActualDynamicalBoettcher GeneralMultibrot.ParameterRaysCore
+open GeneralMultibrot.RepellingLandingMotion GeneralMultibrot.CanonicalCoreArea
+open GeneralMultibrot.CanonicalIdeal GeneralMultibrot.CanonicalFullContinuum
+open GeneralMultibrot.CanonicalQuadCore (S)
+open GeneralMultibrot.ActualALRetainedTransverseMass GeneralMultibrot.ActualDLVerifiedRecordGain
+open GeneralMultibrot.ActualDLLaggedPhysicalRecord
+open GeneralMultibrot.FoliatedRectangleFlow (Bx)
+open GeneralMultibrot.CanonicalJointOpenLift
+namespace GeneralMultibrot.ActualNormalizedFilledEnd
+set_option autoImplicit false
+set_option maxHeartbeats 6500000
+local notation "Ipar"=>Ioo (0:ℝ) 1
+variable {d b:ℕ}{hd:2≤d}{E:ExteriorData d}{c:ℂ}
+    {U:BoundedTower hd E c b}{T:PhysicalTower d hd E c c 1}
+    {S:∀n,ControlledStage U n}{M:∀n,ShiftedModelMarkedSystem S n}
+    {X:ActualRecordPhysicalProfile T M}{j i:ℕ}{δ:ℝ}{Par:Parameters d b δ}
+    (Sel:ActualFixedLagSelectedRecord X j i Par)
+local notation "R" => Sel.selection
+local notation "p" => towerPeriod 1 Sel.T'.relative (i+1)
+local notation "l" => Par.S*p
+local notation "k" => Sel.selection.selected.k
+local notation "TL" => transverse Sel.selection.selected.Ret k
+local notation "MR" => GeneralMultibrot.CanonicalIdeal.FullMarkedFlower.M (Sel.selection.Mrect k)
+local notation "W" => max (actualShiftedModelWidth M (j+i)+actualShiftedModelWidth M j) (actualShiftedModelWidth M (j+i+2))
+variable [NeZero (towerPeriod 1 Sel.T'.relative (i+1))]
+variable (F:OriginalFatStagePacket (hd:=hd) (X.G (j+i)).R (X.G (j+i+1)).R)
+variable (Droot:ActualH4FatRootData Sel F)
+variable (s:ℕ)(ht:s*(towerPeriod 1 Sel.T'.relative (i+1))≤(Par.S*(towerPeriod 1 Sel.T'.relative (i+1))))
+    (Tst:ActualTimeTestPacket Sel.A Sel.Rel Sel.P Sel.Z Sel.B Sel.U₁ Sel.C₁ Sel.hp
+      (Sel.selection).D (Sel.selection).Mrect (s*(towerPeriod 1 Sel.T'.relative (i+1))) ht (Sel.selection).initial (Sel.selection).returns (Sel.selection).H1 (Sel.selection).Good (Sel.selection).Leaf (Sel.selection).Wset (Sel.selection).GC (Sel.selection).x s)
+    (Gap:∀x:(transverse Sel.selection.selected.Ret Sel.selection.selected.k),ActualTimeUniqueGap Sel.A Sel.Rel Sel.P Sel.Z Sel.B Sel.U₁ Sel.C₁ Sel.hp
+      (Sel.selection).D (Sel.selection).Mrect (s*(towerPeriod 1 Sel.T'.relative (i+1))) ht (Sel.selection).initial (Sel.selection).returns (Sel.selection).H1 (Sel.selection).Good (Sel.selection).Leaf (Sel.selection).Wset (Sel.selection).GC (Sel.selection).x Tst
+        ⟨((Sel.selection.selected.k),x.val),((Sel.selection).selected.sub x.property).1.1⟩)
+    (Ls:ActualH4LagSpecific Sel s ht Tst Gap)
+    (St:ActualH4NativeStageExact Sel s ht Tst Gap Ls)
+    (Pair:ActualH4LagFatPair Sel s ht Tst Gap Ls F Droot)
+    (Common:ActualH4TargetCommon Sel)
+    (Tar:ActualH4LagTarget Sel F Droot s ht Tst Gap Ls Pair Common)
+    (Ready:ActualH4LagReady Sel F Droot s ht Tst Gap Ls Pair Common Tar)
+    (Ref:ActualH4NativeReferenceExact Sel F Droot s ht Tst Gap Ls St Pair Common Tar Ready)
+local notation "Xf" => actualSewnFineDomain Sel.A Sel.Rel (s*p) Tst.S
+
+theorem actual_H4_selected_long_record_from_native
+    (hED:∀z,E.chart z=parameterPhi d hd z)(hc:c∈RepellingInfinite d)(hb:∀n,T.q n≤b)
+    (hδ:0<δ)(hδ':δ<1/8)
+    (hsDiv:T.q (j+i+2)∣s)(hsLo:3*T.q (j+i+2)+10≤s)(hsHi:s<4*T.q (j+i+2)+10)
+    (RetL:Set ℝ)(hRet:RetL⊆TL)
+    (hMass:ENNReal.ofReal ((1-2*δ)*((MR).R.W-2))≤volume RetL)
+    (MidRaw:∀x:RetL,LiteralLaggedMiddle (N:=physicalF (Sel.A.time.A (s*p)).D (actualSewnFineHole Sel.A Sel.Rel (s*p) Tst.S)) (YS:=Xf)
+      (v:=fun r:ℝ=>actualH4RawSelectedV Sel s ht ⟨x.val,hRet x.property⟩
+        (Set.projIcc 0 1 zero_le_one r))
+      Ls.Cnear MR ((Gap ⟨x.val,hRet x.property⟩).st.1:ℝ))
+    (hMidExact:∀x:RetL,(MidRaw x).β=Ls.α ⟨x.val,hRet x.property⟩∧
+      (MidRaw x).t=((Gap ⟨x.val,hRet x.property⟩).st.2:ℝ))
+    (uRaw xRaw ηRaw:RetL→ℝ)(hRaw:∀x,(MR).lower (uRaw x)=x.val+1)
+    (hRawX:∀x,Ref.Es.k (xRaw x)=Ref.Eg.k (uRaw x))
+    (hRawη:∀x,Ref.Et.k (ηRaw x)=Ref.Ep.k ((MidRaw x).β.path 0).re)
+    (hNear:∀x,|St.retNative.ν (ηRaw x)-St.retNative.ν Ref.ηRef|≤(18:ℝ)):
+    Nonempty (VerifiedRecordData ((MR).R.W-2) W (2*δ) (registryMax d b)
+      (degreeMax d b) (dyadicMax d b) (3*(degreeMax d b:ℝ))):=by
+  classical
+  obtain ⟨hW,hX,hBase,hTL,hTLmass⟩:=actual_selected_record_original_rectangle Sel hδ hδ'
+  have hBase':∀w∈FoliatedRectangleFlow.Bx ((MR).R.W-2),(R).D.q k w=Sel.Rel.marked.B.S.P ((R).a k).e ((MR).R.Φ (w+1)):=by simpa [hX] using hBase
+  have hTL':RetL⊆Ioo 0 ((MR).R.W-2):=hRet.trans (by simpa [hX] using hTL)
+  have hW₀:0≤W:=le_trans (actual_shifted_model_width_nonnegative M (j+i+2)) (le_max_right _ _)
+  have hD:36<d^s:=by
+    have hq:2≤T.q (j+i+2):=(T.stage (j+i+2)).S.q_ge
+    have hs:6≤s:=by omega
+    calc
+      36<2^6:=by norm_num
+      _≤d^6:=Nat.pow_le_pow_left hd _
+      _≤d^s:=Nat.pow_le_pow_right (by omega) hs
+  have hZero:∀x:RetL,(Gap ⟨x.val,hRet x.property⟩).st.1=0→False:=by
+    intro x hx
+    let z:TL:=⟨x.val,hRet x.property⟩
+    exact actual_H4_selected_long_zero_impossible Sel (s*p) ht Tst
+      (X.G (j+i)) (X.G (j+i+1)) (X.G (j+i+2)) F hED hc St.phase St.parent
+      St.baseEq St.parentIn St.capEq St.root St.fineEq St.fineCompact St.fineConn
+      St.Aprev (X.marked (j+i) St.parent) St.Ret St.Pal St.baseIn St.fineIn
+      RetL hRet x (Gap z) hx Tst.S.S.S Sel.Rel.marked.B.S.S Ls.a ((R).a k) Ls.Cnear MR
+      (hTL' x.property) hBase' Ref.fineDomain (MidRaw x)
+      hb hsDiv hsLo hsHi hD (X.marked (j+i+2)) hW₀ St.prevBound St.nextBound
+      St.old St.new St.retNative Ref.RD Ref.Rsrc Ref.Rtgt Ref.Γref Ref.Γout Ref.Γinj Ref.Γordinary
+      Ref.Do Ref.Et Ref.Ep (hRawη x) (hNear x)
+  obtain ⟨Seed,G,J,Mid,hG,hMid,hContact⟩:=actual_H4_named_contacts_after_raw_decision Sel s ht Tst Gap Ls St hc F
+    hδ hδ' RetL hRet MidRaw hMidExact hZero Ref.RA Ref.RD Ref.Ao Ref.Do Ref.Es Ref.Et Ref.Eg Ref.Ep
+    Ref.Jnd Ref.Jnm Ref.Jne Ref.Jnp Ref.square₀ Ref.square₁ Ready.rawPin uRaw xRaw ηRaw hRaw hRawX hRawη
+  exact actual_H4_named_long_from_actual_contacts (X.G (j+i)) (X.G (j+i+1)) (X.G (j+i+2)) F hED hc hb
+    St.phase St.parent St.parentIn s hsDiv hsLo hsHi St.capEq St.root St.fineEq St.fineCompact St.fineConn
+    (St.baseEq ▸ St.baseIn) St.fineIn St.Aprev (X.marked (j+i) St.parent) St.Ret (X.marked (j+i+2)) St.Pal
+    (Sel.A.time.A 0) (Sel.A.time.incAt 0 (s*p) (Nat.zero_le _))
+    Tst.S.S.S Sel.Rel.marked.B.S.S Ls.Cnear Ls.Cfar Ls.square MR hW
+    (by rw[←hX];exact (R).D.rect.inj k) hBase' RetL hTL' Seed G hG J Mid
+    hW₀ (by linarith) St.prevBound St.nextBound St.old St.new Ref.RA St.retNative
+    Ref.RD Ref.Rsrc Ref.Rtgt St.oldBound hMass Ref.fineFilter Ref.Γref Ref.Γout Ref.Γinj Ref.Γordinary
+    Ref.Jnm Ref.Jne xRaw ηRaw hNear hContact
+
+end GeneralMultibrot.ActualNormalizedFilledEnd

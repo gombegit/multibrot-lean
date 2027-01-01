@@ -1,0 +1,20 @@
+/- B10 physical bridge geometry, combined to amortize imports. -/
+module
+public import GeneralMultibrot.ActualFilledNormalizedRingLinkLow
+public import GeneralMultibrot.ActualDLFilledExteriorLift
+public import GeneralMultibrot.ActualNormalizedFilledEnd
+public import GeneralMultibrot.UnboundedPunctureCharts
+public import GeneralMultibrot.ActualPrimitiveFixedHeightCollar
+public import GeneralMultibrot.AnnularCollarCover
+public import GeneralMultibrot.ActualJordanRingHeight
+public import GeneralMultibrot.ActualB10PathPushBundle
+public import GeneralMultibrot.ActualRoundExteriorCutoff
+public import GeneralMultibrot.ActualExteriorInverseScale
+public import GeneralMultibrot.ActualOuterHalfFunnelRadius
+public import GeneralMultibrot.ActualOrdinaryExteriorMonotone
+public import GeneralMultibrot.ActualB10PhysicalOwnRing
+public import GeneralMultibrot.ActualB10PrescribedFunnelRing
+public import GeneralMultibrot.ActualB10AwayActualChildren
+public import GeneralMultibrot.ActualB10PhysicalRingLevelMetric
+public import GeneralMultibrot.ActualB10OwnRingTransfer
+public import GeneralMultibrot.ActualB10PhysicalLowBridge

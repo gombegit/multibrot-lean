@@ -1,0 +1,3 @@
+GeneralMultibrot.all_multibrot_sets_locally_connected has definitionally equal types in Challenge and Solution
+Mandelbrot.MLC_general_exponent has definitionally equal types in Challenge and Solution
+PASS (types only) Both compiled theorem statements agree.

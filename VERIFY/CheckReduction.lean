@@ -1,0 +1,7 @@
+module
+import GeneralMultibrot.AllDegrees
+
+#print axioms GeneralMultibrot.multibrot_zero_locallyConnected
+#print axioms GeneralMultibrot.multibrot_one_locallyConnected
+#print axioms GeneralMultibrot.multibrotSet_eq_nonescape
+#print axioms GeneralMultibrot.localConnectivity_allDegrees_iff

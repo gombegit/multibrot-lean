@@ -1,0 +1,55 @@
+name: Lean verification
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Which proof should be checked
+        required: true
+        type: choice
+        default: full
+        options:
+          - full
+          - reduction
+          - attracting
+          - local-cases
+          - milestones
+          - repairs
+          - foundations
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Check ${{ inputs.scope }} on 4.37.1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report source revision
+        run: git rev-parse HEAD
+      - name: Check imports and compare the theorem headers
+        run: python3 VERIFY/preflight.py
+      - name: Check the reduction to degrees at least two and replay the proof terms
+        if: inputs.scope == 'reduction'
+        run: bash VERIFY/reduction.sh
+      - name: Check and replay the attracting case and parameter classification
+        if: inputs.scope == 'attracting'
+        run: bash VERIFY/attracting.sh
+      - name: Check two cases of local connectedness and conditional reductions
+        if: inputs.scope == 'local-cases'
+        run: bash VERIFY/local-cases.sh
+      - name: Check selected intermediate results
+        if: inputs.scope == 'milestones'
+        run: bash VERIFY/milestones.sh
+      - name: Check the repairs from the initial migration
+        if: inputs.scope == 'repairs'
+        run: bash VERIFY/repairs.sh
+      - name: Check the degree reduction and global connectedness
+        if: inputs.scope == 'foundations'
+        run: bash VERIFY/foundations.sh
+      - name: Build the full development and audit the final theorems
+        if: inputs.scope == 'full'
+        run: bash VERIFY/run.sh

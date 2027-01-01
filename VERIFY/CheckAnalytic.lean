@@ -1,0 +1,11 @@
+module
+import GeneralMultibrot.SeveralVariables
+
+#print axioms GeneralMultibrot.SeveralVariables.fd_cont
+#print axioms GeneralMultibrot.SeveralVariables.dir_diff
+#print axioms GeneralMultibrot.SeveralVariables.directional_eq_add
+#print axioms GeneralMultibrot.SeveralVariables.directional_eq_smul
+#print axioms GeneralMultibrot.SeveralVariables.dir_multilinear
+#print axioms GeneralMultibrot.SeveralVariables.dir_diagonal
+#print axioms GeneralMultibrot.SeveralVariables.dir_hasSum
+#print axioms GeneralMultibrot.SeveralVariables.analytic_of_diff

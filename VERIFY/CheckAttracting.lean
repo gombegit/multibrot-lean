@@ -1,0 +1,8 @@
+module
+import GeneralMultibrot.ActualParameterCensus
+import GeneralMultibrot.ActualRationalFibers
+
+#print axioms GeneralMultibrot.ActualParameterCensus.actual_hyperbolic_connectedNeighborhoods
+#print axioms GeneralMultibrot.ActualParameterCensus.actual_parameter_census
+#print axioms GeneralMultibrot.ActualParameterCensus.actual_multibrot_lc_of_remaining_classes
+#print axioms GeneralMultibrot.ActualRationalFibers.actualRationalFiber_connected

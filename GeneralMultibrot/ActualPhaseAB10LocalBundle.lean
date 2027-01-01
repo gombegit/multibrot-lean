@@ -1,0 +1,12 @@
+/- B10 actual physical theorem bundle, same names. -/
+module
+public import GeneralMultibrot.ActualPhaseABoundedUniformDescendants
+public import GeneralMultibrot.ActualPhaseAUpperEndHeights
+public import GeneralMultibrot.ActualFilledEndDataCore
+public import GeneralMultibrot.ActualReturnDiskNormalForm
+public import GeneralMultibrot.UnboundedDiskMetric
+public import GeneralMultibrot.ActualB10PhysicalBridgeBundle
+public import GeneralMultibrot.ActualNormalizedRingDiameter
+public import GeneralMultibrot.ActualPhaseAB10MarkedStripData
+public import GeneralMultibrot.ActualPhaseAB10TowerCollars
+public import GeneralMultibrot.ActualPhaseAB10LocalBridge

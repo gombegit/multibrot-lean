@@ -1,0 +1,197 @@
+# DRAFT. Keep this name until the human-supplied metadata are complete.
+# Empty authors/maintainers are intentional submission blockers.
+version: "v0.4"
+
+project:
+  name: "Local connectivity of Multibrot parameter sets in all natural degrees"
+  description: >-
+    For each integer d at least two, consider the complex parameters c for which
+    the orbit of zero under z ↦ z^d + c is bounded. The proof establishes local
+    connectivity of that parameter set in the subspace topology of the
+    complex plane, including at infinitely renormalizable parameters. The
+    quadratic case gives the Mandelbrot set. A second statement uses
+    nonescape for all natural exponents, including zero and one. The
+    equivalence of the two universal statements separates the elementary
+    exponents.
+  authors: []
+  responsible_maintainers: []
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.DS, math.CV]
+  msc2020: [37F46, 37F12, 37F25]
+
+sources:
+  - title: "Local connectivity of the Multibrot sets in all integer degrees"
+    location: "Unpublished AI-generated V3 manuscript, GeneralMultibrotLocalConnectivityTheorem.md"
+    type: other
+    relationship: formalizes
+    note: >-
+      The V3 manuscript sets out the intended theorem for d ≥ 2 and describes
+      the renormalization cases. Its argument has not been audited against
+      every proof dependency. It supplies no kernel evidence.
+  - title: "On Fibers and Local Connectivity of Mandelbrot and Multibrot Sets"
+    authors: ["Dierk Schleicher"]
+    id: "arXiv:math/9902155"
+    type: paper
+    relationship: background
+    note: "Includes local connectivity at Misiurewicz parameters and on hyperbolic component boundaries."
+  - title: "Combinatorial rigidity for unicritical polynomials"
+    authors: ["Artur Avila", "Jeremy Kahn", "Mikhail Lyubich", "Weixiao Shen"]
+    id: "arXiv:math/0507240"
+    type: paper
+    relationship: background
+    note: "Covers at most finitely renormalizable maps with all periodic points repelling."
+  - title: "Local connectivity of Julia sets for unicritical polynomials"
+    authors: ["Jeremy Kahn", "Mikhail Lyubich"]
+    id: "arXiv:math/0505194"
+    type: paper
+    relationship: background
+    note: "Dynamical-plane results cited in the manuscript. The compared statement concerns the parameter plane."
+  - title: "The size of primitive copies of the Mandelbrot set and local connectivity"
+    authors: ["Manvir Jaswal"]
+    id: "hexagon:2612.06496v1"
+    type: paper
+    relationship: adapts
+    note: "The project notes on primitive marking describe attempts to adapt the quadratic arguments."
+  - title: "Local connectivity of the Mandelbrot set at satellite parameters with unbounded denominators"
+    authors: ["Manvir Jaswal"]
+    id: "hexagon:2612.06501v1"
+    type: paper
+    relationship: adapts
+    note: "The satellite branch of the project seeks degree-dependent analogues of the quadratic estimates."
+  - title: "Nearly neutral cycles of unicritical polynomials"
+    authors: ["Manvir Jaswal"]
+    id: "hexagon:2612.06494v1"
+    type: paper
+    relationship: adapts
+    note: "The satellite notes discuss the inverse multiplier estimates and their scope in higher degrees."
+
+  - title: "The size of primitive copies of the Multibrot sets and local connectivity"
+    authors: ["Manvir Jaswal"]
+    id: "https://doi.org/10.5281/zenodo.25428419"
+    type: paper
+    relationship: adapts
+    note: >-
+      Cited in ActualPrimitiveGlobalLinkedGraphUpperCore. This source concerns
+      infinitely many primitive copies in degrees at least two. It does not
+      alone cover all satellite tails.
+
+  - title: "The Mandelbrot set is locally connected"
+    authors: ["Manvir Jaswal"]
+    id: "hexagon:2612.06189v1"
+    type: paper
+    relationship: background
+    note: >-
+      Section 8, page 23 raises the higher-degree question for eventual
+      satellite tails with unbounded relative periods. The quadratic result
+      alone does not settle this case.
+
+related_formalizations:
+  - id: "https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296"
+    relationship: adapts
+    note: >-
+      The quadratic development by Kaarel Kurik is a source of adapted code
+      including escape estimates and satellite arguments. The general degree
+      statement requires additional proofs.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: builds-on
+    note: "Selected modules are included under GeneralMultibrot/TauCeti. See ported/CHANGES.md."
+  - id: "https://github.com/will1491/no-wandering-domains"
+    relationship: builds-on
+    note: "Selected files from the port used by Kurik are included in ported/NoWanderingDomains."
+  - id: "https://github.com/fpvandoorn/carleson"
+    relationship: builds-on
+    note: "Selected files from the port used by Kurik are included in ported/Carleson."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Mandelbrot.lean"
+    relationship: other
+    note: >-
+      The second comparison target spells out the definition used by
+      MLC_general_exponent with nonescape in all natural degrees.
+
+status:
+  scope: >-
+    The two comparison targets use bounded critical orbits in degrees d ≥ 2
+    and nonescape in all natural degrees. Neither assumes a restriction
+    on parameters or renormalization types.
+    Lean checks both proofs and the types of the isolated statements.
+    The two intentional placeholders in Challenge are excluded from proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GeneralMultibrot.all_multibrot_sets_locally_connected
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Mandelbrot.MLC_general_exponent
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        The project initiator reports that AI produced the entire original
+        mathematical narrative and the Lean formalization, including the
+        assembly and adaptation of earlier work. Third-party source credits
+        remain with their original authors. The earlier models and versions
+        have not been established for this record.
+      prompting_notes: >-
+        The human initiator asked the AI to explain difficulties and
+        reconsider the role of quadratic-specific arguments and strong
+        rigidity. They proposed separating one inverse branch from the
+        other d-1, considering a chain of binary splits for d-way branching,
+        and searching for counterexamples to intermediate claims. The AI
+        developed and explored possible interpretations. These suggestions
+        concern the research process. Their influence on the final proof
+        dependencies has not been established.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Assisted with the Lean version migration, compilation diagnostics and
+        preparation of the Challenge, Solution and metadata for this snapshot.
+        This work included writing Lean arguments, such as the reduction to
+        degrees at least two and an analytic germ lemma using completion.
+  notes: >-
+    The migration and verification work also used AI. No claim is made that a
+    human wrote the proof text, implemented the Lean proofs by hand or
+    independently checked all mathematical steps.
+
+fidelity:
+  divergences: >-
+    The compared bounded-orbit formula reproduces the target in the V3
+    manuscript. The proposed generalization of lower-degree results requires
+    control of all infinitely renormalizable cases in every degree. The
+    correspondence between the proof development and the manuscript is
+    incomplete. No claim of priority or novelty is made.
+
+review:
+  status: unchecked
+  notes: >-
+    This draft claims no independent human review. The source manuscript
+    mentions internal review. Its scope, participants and the version examined
+    need confirmation before submission.
+
+alignment:
+  statements:
+    - source: "GeneralMultibrotLocalConnectivityTheorem.md, proposed theorem"
+      lean: GeneralMultibrot.all_multibrot_sets_locally_connected
+      module: Solution
+      status: formalized
+      note: "Literal bounded-orbit statement. Lean compared its type with the isolated Challenge."
+
+    - source: "Formal Conjectures, Mandelbrot.MLC_general_exponent"
+      lean: Mandelbrot.MLC_general_exponent
+      module: Solution
+      status: formalized
+      note: "All natural exponents, with the nonescape definition expanded. The local Challenge uses the expanded formula."
+
+acknowledgements: >-
+  Lean, Mathlib, Tau Ceti, Kaarel Kurik's quadratic formalization and the
+  NoWanderingDomains and Carleson projects. Additional source authors are
+  credited in the Lean files.

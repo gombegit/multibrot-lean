@@ -1,0 +1,16 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+PASS: 4 declaration(s) checked for allowed axioms
+PASS: 2 declaration(s) checked for allowed axioms
+PASS: 6 declaration(s) checked for allowed axioms
+PASS: 8 declaration(s) checked for allowed axioms
+PASS: 8 declaration(s) checked for allowed axioms
+PASS: 1 declaration(s) checked for allowed axioms
+PASS: 1 declaration(s) checked for allowed axioms
+PASS (types only) Both compiled theorem statements agree.
+Checked 41138 ordinary source names against compiled bodies.
+Scanned 7546 compiled project modules and 105371 declarations. Findings 0.
+PASS: full project, bounded-orbit and all-degrees results, and Solution axiom audits. Comparator is separate.
+Lake --rehash passed for Solution and Challenge.
+Sandboxed Comparator could not start Bubblewrap on the read-only file system.
+Independent full proof replay pending.

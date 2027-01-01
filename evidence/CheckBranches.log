@@ -1,0 +1,18 @@
+'GeneralMultibrot.ActualNormalizedFilledEnd.actual_marked_mixed_infinite_marked_primitive_or_exact_raw_physical_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualFinitePrefixParameterRigidity.actual_finite_prefix_terminal_nonreturn_pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualAKLSRecurrentOriginalPlane.actual_recurrent_principal_original_parameter_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualUnboundedTailCopyShrinkage.actual_unbounded_satellite_tower_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualNormalizedFilledEnd.actual_bounded_exact_raw_tail_rigidity_from_balanced_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualPrimitiveStandaloneActualGeneratorRigidity.actual_generator_stop_or_finite_primitive_or_rigid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

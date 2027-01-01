@@ -1,0 +1,5 @@
+module
+public import GeneralMultibrot.ActualALThinIslandSeparation
+@[expose] public section
+namespace GeneralMultibrot.ActualALSewnFiniteBuffers
+end GeneralMultibrot.ActualALSewnFiniteBuffers

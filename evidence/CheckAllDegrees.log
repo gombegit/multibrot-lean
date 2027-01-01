@@ -1,0 +1,4 @@
+Mandelbrot.MLC_general_exponent (n : ℕ) :
+  LocallyConnectedSpace
+    ↑{c | ¬Filter.Tendsto (fun k => (fun z => z ^ n + c)^[k] 0) Filter.atTop (Bornology.cobounded ℂ)}
+'Mandelbrot.MLC_general_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

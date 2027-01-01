@@ -1,0 +1,6 @@
+GeneralMultibrot.ActualGeneralMultibrotLocalConnectedDirect.multibrot_locallyConnected_of_two_le {d : ℕ} (hd : 2 ≤ d) :
+  LocallyConnectedSpace ↑(GeneralMultibrot.multibrotSet d)
+'GeneralMultibrot.ActualGeneralMultibrotLocalConnectedDirect.multibrot_locallyConnected_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'all_multibrot_sets_locally_connected' depends on axioms: [propext, Classical.choice, Quot.sound]

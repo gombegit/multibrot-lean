@@ -1,0 +1,107 @@
+/- The literal actual compact eligible corridor, with canonical fixed
+scalars and finite-sample moving comparison. The center weight is
+d−1, yielding the degree-only (d−1)^2 upper count. -/
+module
+public import GeneralMultibrot.ActualPrimitiveHeterogeneousRoomAtlasGraph
+public import GeneralMultibrot.ActualPrimitiveWeightedLinkedModelCensusVariableRadius
+public import GeneralMultibrot.ActualPrimitiveSequentialWeightedBracketing
+@[expose] public section
+noncomputable section
+open Set Filter Topology Metric Complex
+open scoped BigOperators
+open GeneralMultibrot GeneralMultibrot.ActualPrimitiveLinkedPaths
+open GeneralMultibrot.ActualPrimitiveWeakModelChart
+open GeneralMultibrot.ActualPrimitiveNearClassMeasuredRecovery
+open GeneralMultibrot.ActualPrimitiveWeakCorridorCompactGraph
+open GeneralMultibrot.ActualPrimitiveEligibleGraphCenterFiber
+open GeneralMultibrot.ActualPrimitiveCompactLocalMultiplicity
+open GeneralMultibrot.ActualPrimitiveFixedLabelMultiplicity
+open GeneralMultibrot.ActualPrimitiveWeightedLinkedModelCensusVariableRadius
+open GeneralMultibrot.ActualPrimitiveSequentialWeightedBracketing
+open GeneralMultibrot.ActualPrimitiveWeakCopyCorridorCompactGraph
+open GeneralMultibrot.ActualPrimitiveLinkedCenterFromNarrowCopy
+open GeneralMultibrot.ActualPrimitiveHeterogeneousRoomAtlasGraph
+open GeneralMultibrot.ActualPrimitiveGenericModelRoomStrictEligible
+open GeneralMultibrot.ActualPrimitiveBoundaryScalarPhysicalFiber
+open GeneralMultibrot.ActualPrimitiveCopyCorridorJetFits
+open GeneralMultibrot.ActualPrimitiveUniversalCorridorAtlas
+open GeneralMultibrot.ActualPrimitiveParameterDomain
+open GeneralMultibrot.ActualPrimitiveCenterRadius
+open Polynomial
+namespace GeneralMultibrot.ActualPrimitiveHeterogeneousRoomBracketingCensus
+set_option autoImplicit false
+set_option maxHeartbeats 5000000
+
+theorem actual_heterogeneous_room_bracketing_census
+    {d n:ℕ}(hd:2≤d)(hp:3≤n+1)
+    {I:Type*}[Finite I](S:I→RoomEntry)
+    {b B C ρ:ℝ}(hFactory:CopyLinkedFrameFactory hd b B C ρ)
+    (σ:ℂ)(hσ:σ^(d-1)=(d:ℂ)^n)(L:ℝ)
+    (a:ℂ)(ha:IsCenter d a (n+1))(Copy:PrimitiveCopyMember (p:=n+1) hd a)
+    {Y:Set ℂ}(hY:IsCompact Y)(hYc:IsPreconnected Y)(hY0:(0:ℂ)∈Y)(hYM:Y⊆multibrotSet d)
+    (hClass:∀y∈Y,y∈frontier (multibrotSet d)∨∃b:ℂ,criticalIter d y b=b∧‖(d:ℂ)*b^(d-1)‖<1)
+    (hCover:∀T:CorridorFrame d Y b B C ρ,∃i,ModelRoomFits T.L (S i).X (S i).Up (S i).cap)
+    (hCap:∀i,(S i).cap/2<L)
+    (haL:‖(normalizedCriticalPolynomial d n σ).eval a‖<L)
+    :
+    let Γ:=roomAtlasGraph d n S σ a L Y
+    let G:=modelFirstGraph Γ Y
+    let y₀:Y:=⟨0,hY0⟩
+    ∀(Good:∀y z,FixedResidual G y z→Prop)
+      (hLocal:∀y z,z∈Fiber G y→∃A:FixedResidual G y z,Good y z A)
+      (hUnit:∀y z,z∈Fiber G y→∀A B:FixedResidual G y z,
+        Good y z A→Good y z B→∃v:ℂ→ℂ,AnalyticAt ℂ v z∧v z≠0∧B.F=ᶠ[𝓝 z]fun t=>v t*A.F t)
+      (hCenter:∀c∈Fiber G y₀,∃A:FixedResidual G y₀ c,Good y₀ c A∧analyticOrderNatAt A.F c=d-1)
+      (hLower:∀m:Y→ℂ→ℕ,
+        (∀y z,z∈Fiber G y→∀A:FixedResidual G y z,Good y z A→analyticOrderNatAt A.F z=m y z)→
+        ∀y z,z∈Fiber G y→∀u:ℕ→Y,Tendsto u atTop (𝓝 y)→
+          ∃φ:ℕ→ℕ,StrictMono φ∧∃r>0,∃f:ℂ→ℂ,∃F:ℕ→ℂ→ℂ,
+            AnalyticOnNhd ℂ f (closedBall z r)∧
+            (∀w∈closedBall z r,f w=0→w=z)∧analyticOrderNatAt f z=m y z∧
+            TendstoUniformlyOn F f atTop (closedBall z r)∧
+            ∀ᶠ j in atTop,AnalyticOnNhd ℂ (F j) (closedBall z r)∧
+              ∀w∈closedBall z r,F j w=0→w∈Fiber G (u (φ j))∧
+                analyticOrderNatAt (F j) w=m (u (φ j)) w)
+      (hUpper:∀m:Y→ℂ→ℕ,
+        (∀y z,z∈Fiber G y→∀A:FixedResidual G y z,Good y z A→analyticOrderNatAt A.F z=m y z)→
+        ∀y z,z∈Fiber G y→∀u:ℕ→Y,Tendsto u atTop (𝓝 y)→
+          ∀N:ℕ,∀w:ℕ→Fin N→ℂ,(∀i,Tendsto (fun j=>w j i) atTop (𝓝 z))→
+          (∀j,Function.Injective (w j))→(∀j i,w j i∈Fiber G (u j))→
+          ∃φ:ℕ→ℕ,StrictMono φ∧∃r>0,∃f:ℂ→ℂ,∃F:ℕ→ℂ→ℂ,
+            AnalyticOnNhd ℂ f (closedBall z r)∧
+            (∀x∈closedBall z r,f x=0→x=z)∧analyticOrderNatAt f z=m y z∧
+            TendstoUniformlyOn F f atTop (closedBall z r)∧
+            ∀ᶠ j in atTop,AnalyticOnNhd ℂ (F j) (closedBall z r)∧
+              ∀i,analyticOrderNatAt (F j) (w (φ j) i)=m (u (φ j)) (w (φ j) i)),
+    ∃m:Y→ℂ→ℕ,∀y:Y,(Fiber G y).Finite∧(Fiber G y).ncard≤(d-1)^2∧
+      (∑ᶠ c∈Fiber G y,m y c)≤(d-1)^2:=by
+  dsimp only
+  intro Good hLocal hUnit hCenter hLower hUpper
+  let Γ:=roomAtlasGraph d n S σ a L Y
+  let G:=modelFirstGraph Γ Y
+  let y₀:Y:=⟨0,hY0⟩
+  letI:PreconnectedSpace Y:=isPreconnected_iff_preconnectedSpace.1 hYc
+  obtain ⟨hΓ,hStrict⟩:=actual_heterogeneous_room_atlas_union hd hp S hFactory hY hYM hClass hCover σ a hσ Copy L hCap haL
+  have hG:IsCompact G:=actual_model_first_graph_compact hΓ (by
+    intro q hq
+    obtain ⟨i,hi⟩:=mem_iUnion.1 hq
+    exact hi.1.1)
+  obtain ⟨m,hPos,hOrd⟩:=actual_fixed_label_multiplicity Good hLocal hUnit
+  have hFixed:∀y z,z∈Fiber G y→∃A:FixedResidual G y z,analyticOrderNatAt A.F z=m y z:=by
+    intro y z hz
+    obtain ⟨A,hA⟩:=hLocal y z hz
+    exact ⟨A,hOrd y z hz A hA⟩
+  have hLoc:=actual_sequential_weighted_bracketing hG hPos hFixed (hLower m hOrd) (hUpper m hOrd)
+  have hCenterLinked:∀c∈Fiber G y₀,IsCenter d c (n+1)∧∃V:Set ℂ,
+      Linked d (n+1) c V a∧Nonempty (ℂ≃ₜ↥V)∧0∈V∧∀i:Fin (n+1),0 < i.val → criticalOrbit d c i.val∉V:=
+    by
+      intro c hc
+      change (c,0)∈Γ at hc
+      obtain ⟨i,hi⟩:=mem_iUnion.1 hc
+      exact actual_zero_model_eligible_center_linked hd (S i).X σ (S i).cap (S i).Up a Y hi.1
+  have hWeight:∀c∈Fiber G y₀,m y₀ c=d-1:=by
+    intro c hc
+    obtain ⟨A,hA,hOrd0⟩:=hCenter c hc
+    exact (hOrd y₀ c hc A hA).symm.trans hOrd0
+  exact ⟨m,actual_weighted_linked_model_census_variable_radius hd ha hG y₀ hLoc hCenterLinked hWeight hPos⟩
+end GeneralMultibrot.ActualPrimitiveHeterogeneousRoomBracketingCensus
