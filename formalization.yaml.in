@@ -1,3 +1,5 @@
+# Historical template for the local connectivity project on the base revision.
+# Use formalization.yaml for the density targets on this branch.
 # DRAFT. Keep this name until the human-supplied metadata are complete.
 # Empty authors/maintainers are intentional submission blockers.
 version: "v0.4"

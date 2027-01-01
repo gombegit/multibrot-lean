@@ -15,7 +15,7 @@ bodies nor replaces the axiom audits, replay or sandboxed Comparator.
 open Lean
 
 private def targets : List Name :=
-  [`GeneralMultibrot.all_multibrot_sets_locally_connected, `Mandelbrot.MLC_general_exponent]
+  [`MultibrotDensity.density_of_hyperbolicity_general_exponent, `MultibrotDensity.density_of_hyperbolicity]
 
 private def readTypes (mod : Name) : IO (Array Import × List Expr) := do
   let path : System.FilePath := s!".lake/build/lib/lean/{mod}.olean"

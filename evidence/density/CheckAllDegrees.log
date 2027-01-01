@@ -1,0 +1,9 @@
+MultibrotDensity.density_of_hyperbolicity :
+  {c | ¬Filter.Tendsto (fun k => (fun z => z ^ 2 + c)^[k] 0) Filter.atTop (Bornology.cobounded ℂ)} ⊆
+    closure
+      {c |
+        ∃ m z,
+          0 < m ∧
+            Function.IsPeriodicPt (fun w => w ^ 2 + c) m z ∧
+              DifferentiableAt ℂ (fun w => w ^ 2 + c)^[m] z ∧ ‖deriv (fun w => w ^ 2 + c)^[m] z‖ < 1}
+'MultibrotDensity.density_of_hyperbolicity' depends on axioms: [propext, Classical.choice, Quot.sound]

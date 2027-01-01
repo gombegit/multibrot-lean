@@ -1,0 +1,24 @@
+name: Multibrot density and fibers
+on:
+  push:
+    branches:
+      - density
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  density:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report revision and check the source graph
+        run: |
+          git rev-parse HEAD
+          python3 VERIFY/preflight.py
+      - name: Check density and fibers with separate theorem audits
+        run: bash VERIFY/density.sh

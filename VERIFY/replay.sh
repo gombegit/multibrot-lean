@@ -31,7 +31,7 @@ case "${1:-}" in
     names=(GeneralMultibrot.ActualUnboundedTailCopyShrinkage.actual_unbounded_satellite_tower_singleton) ;;
   full)
     mod=Solution
-    names=(GeneralMultibrot.all_multibrot_sets_locally_connected Mandelbrot.MLC_general_exponent) ;;
+    names=(MultibrotDensity.density_of_hyperbolicity_general_exponent MultibrotDensity.density_of_hyperbolicity) ;;
   *) echo 'Usage: bash VERIFY/replay.sh reduction|attracting|local-cases|analytic|banach|mixed|unbounded|full' >&2; exit 2 ;;
 esac
 if [[ -n "${LEAN_BIN:-}" ]]; then

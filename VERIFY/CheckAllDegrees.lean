@@ -1,5 +1,5 @@
 module
 import Solution
 
-#check Mandelbrot.MLC_general_exponent
-#print axioms Mandelbrot.MLC_general_exponent
+#check MultibrotDensity.density_of_hyperbolicity
+#print axioms MultibrotDensity.density_of_hyperbolicity

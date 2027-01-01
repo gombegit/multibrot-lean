@@ -49,9 +49,14 @@ def closure(name):
     return seen
 main=closure("GeneralMultibrot")
 proof=closure("Solution")
-require(proof==main|{"Solution","GeneralMultibrot.AllDegrees"},"Unexpected Solution dependency graph")
-require("Challenge" not in proof and not deps["Challenge"],"Check Challenge isolation")
-require(not {n for n in paths if n not in proof and n!="Challenge" and not n.startswith("VERIFY.")},"Unexpected unused module")
+density = closure("GeneralMultibrot.DensityProof")
+fibers = closure("GeneralMultibrot.FullFiberFinalCandidate")
+require(proof==density|{"Solution"},"Unexpected density Solution dependency graph")
+require(density <= fibers, "Missing density dependency in the ordinary fiber proof")
+require("Challenge" not in proof|fibers and "Solution" not in fibers and not deps["Challenge"],"Check statement isolation")
+require(not any(n.startswith("GeneralMultibrot.FullFiber") for n in proof),"Unexpected fiber dependency in density")
+used = proof | fibers | main | closure("GeneralMultibrot.AllDegrees") | closure("GeneralMultibrot.DensityBenchmarkBoundary")
+require(not {n for n in paths if n not in used and n!="Challenge" and not n.startswith("VERIFY.")},"Unexpected unused module")
 c=json.loads(Path("comparator.json").read_text())
 require(set(c["permitted_axioms"])=={"propext","Classical.choice","Quot.sound"},"Axiom policy changed")
 def declarations(n):

@@ -1,4 +1,7 @@
-# Scope and earlier work
+# Sources for the base local connectivity proof
+
+For the additional statements, see [density](DENSITY.md), [full fibers](FIBERS.md)
+and [the contribution record](CONTRIBUTIONS.md).
 
 The theorem concerns local connectivity at every parameter of every Multibrot set.
 This document records provenance and scope. It offers no claim of priority.

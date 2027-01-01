@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "GeneralMultibrot.all_multibrot_sets_locally_connected",
-    "Mandelbrot.MLC_general_exponent"
+    "MultibrotDensity.density_of_hyperbolicity_general_exponent",
+    "MultibrotDensity.density_of_hyperbolicity"
   ],
   "definition_names": [],
   "permitted_axioms": [

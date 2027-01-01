@@ -1,0 +1,1 @@
+'MultibrotDensity.density_of_hyperbolicity_general_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

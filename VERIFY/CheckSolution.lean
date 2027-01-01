@@ -1,3 +1,3 @@
 module
 import Solution
-#print axioms GeneralMultibrot.all_multibrot_sets_locally_connected
+#print axioms MultibrotDensity.density_of_hyperbolicity_general_exponent

@@ -1,0 +1,12 @@
+GeneralMultibrot.FullFiberFinalCandidate.canonicalFullFiber_singleton {d : ℕ} (hd : 2 ≤ d) {c : ℂ}
+  (hc : c ∈ multibrotSet d) : canonicalFullFiber d hd c = {c}
+'GeneralMultibrot.FullParameterFiber.canonicalFullFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMultibrot.FullFiberAssembly.canonicalFullFiber_singleton_of_boundary_rational_pair_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.FullFiberSpecialized.BoundaryRigidity.actual_boundary_repelling_pair_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.FullFiberFinalCandidate.canonicalFullFiber_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

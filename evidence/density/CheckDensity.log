@@ -1,0 +1,35 @@
+Mandelbrot.density_of_hyperbolicity_general_exponent {n : ℕ} (hn : 2 ≤ n) :
+  Mandelbrot.multibrotSet n ⊆ closure {c | ∃ m z, Mandelbrot.IsAttractingCycle (fun z => z ^ n + c) m z}
+Mandelbrot.density_of_hyperbolicity :
+  Mandelbrot.mandelbrotSet ⊆ closure {c | ∃ m z, Mandelbrot.IsAttractingCycle (fun z => z ^ 2 + c) m z}
+'Mandelbrot.density_of_hyperbolicity_frontier_general_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mandelbrot.multibrotSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mandelbrot.IsAttractingCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mandelbrot.density_multibrotSet_eq_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mandelbrot.density_attracting_locus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMultibrot.DensityBoundaryCenters.frontier_subset_closure_hyperbolic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.DensityHyperbolicComponents.hyperbolicComponent_eq_interiorComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.DensityContactCountable.nonrepellingClosure_contacts_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.DensityFiniteCutInterior.indistinguishable_of_open_preconnected_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.ActualGeneralMultibrotLocalConnectedDirect.actual_boundary_repelling_pair_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.interior_multibrotSet_subset_hyperbolicLocus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GeneralMultibrot.interior_multibrotSet_eq_hyperbolicLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralMultibrot.multibrotSet_subset_closure_hyperbolicLocus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mandelbrot.density_of_hyperbolicity_general_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mandelbrot.density_of_hyperbolicity' depends on axioms: [propext, Classical.choice, Quot.sound]

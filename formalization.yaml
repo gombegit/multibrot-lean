@@ -1,16 +1,13 @@
 version: "v0.4"
 
 project:
-  name: "Local connectivity of Multibrot parameter sets in all natural degrees"
+  name: "Density of hyperbolicity for Multibrot sets in every degree at least two"
   description: >-
-    For each integer d at least two, consider the complex parameters c for which
-    the orbit of zero under z ↦ z^d + c is bounded. The proof establishes local
-    connectivity of that parameter set in the subspace topology of the
-    complex plane, including at infinitely renormalizable parameters. The
-    quadratic case gives the Mandelbrot set. A second statement uses
-    nonescape for all natural exponents, including zero and one. The
-    equivalence of the two universal statements separates the elementary
-    exponents.
+    Fix an integer d at least two. Let M_d be the set of complex parameters c
+    for which the orbit of zero under z ↦ z^d + c does not tend to infinity.
+    Every neighborhood of each point of M_d contains a parameter for which
+    the polynomial has an attracting periodic orbit. The second declaration
+    specializes this conclusion to the quadratic Mandelbrot set.
   authors: ["gombegit"]
   responsible_maintainers: ["gombegit"]
   license: "Apache-2.0"
@@ -20,20 +17,35 @@ classification:
   msc2020: [37F46, 37F12, 37F25]
 
 sources:
+  - title: "Formal Conjectures, Wikipedia/Mandelbrot.lean"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Mandelbrot.lean"
+    type: other
+    relationship: independently-proves
+    note: >-
+      The benchmark supplies the two problem statements and definitions.
+      The proof uses the local connectivity development and its boundary
+      rigidity argument. No proof or placeholder is imported from the benchmark.
+  - title: "Local connectivity of Multibrot parameter sets in all natural degrees"
+    authors: ["gombegit"]
+    id: "https://github.com/gombegit/multibrot-lean/tree/b4f2547edcda1cade9055abbab00c50b564c3471"
+    type: other
+    relationship: adapts
+    note: >-
+      This branch extends the existing formalization. It extracts a boundary
+      rigidity lemma from that proof and rules out nonhyperbolic interior
+      components. The base project also supplies boundary approximation.
   - title: "Local connectivity of the Multibrot sets in all integer degrees"
     location: "Unpublished AI-generated V3 manuscript, GeneralMultibrotLocalConnectivityTheorem.md"
     type: other
-    relationship: formalizes
-    note: >-
-      The V3 manuscript sets out the intended theorem for d ≥ 2 and describes
-      the renormalization cases. Its argument has not been audited against
-      every proof dependency. It supplies no kernel evidence.
+    relationship: background
+    note: "Describes the earlier local connectivity work. It supplies no density proof for this comparison."
   - title: "On Fibers and Local Connectivity of Mandelbrot and Multibrot Sets"
     authors: ["Dierk Schleicher"]
     id: "arXiv:math/9902155"
     type: paper
     relationship: background
-    note: "Includes local connectivity at Misiurewicz parameters and on hyperbolic component boundaries."
+    note: "Corollary 3.6 records the implication from local connectivity to density. This development uses the stronger boundary information available in the earlier formalization. Definitions 3.1 and 3.2 guide the separate fiber result."
   - title: "Combinatorial rigidity for unicritical polynomials"
     authors: ["Artur Avila", "Jeremy Kahn", "Mikhail Lyubich", "Weixiao Shen"]
     id: "arXiv:math/0507240"
@@ -107,6 +119,9 @@ sources:
       alone does not settle this case.
 
 related_formalizations:
+  - id: "https://github.com/gombegit/multibrot-lean/tree/b4f2547edcda1cade9055abbab00c50b564c3471"
+    relationship: builds-on
+    note: "Uses the local connectivity proof, the boundary separation argument and earlier source dependencies."
   - id: "https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296"
     relationship: adapts
     note: >-
@@ -125,30 +140,30 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Mandelbrot.lean"
     relationship: other
     note: >-
-      The second comparison target spells out the definition used by
-      MLC_general_exponent with nonescape in all natural degrees.
+      Uses the definitions and the two benchmark statements on density of
+      hyperbolicity. See DensityBenchmarkDefinitions.lean for credit.
 
 status:
   scope: >-
-    The two comparison targets use bounded critical orbits in degrees d ≥ 2
-    and nonescape in all natural degrees. Neither assumes a restriction
-    on parameters or renormalization types.
-    Lean checks both proofs and the types of the isolated statements.
-    The two intentional placeholders in Challenge are excluded from proof counts.
-    Verified con-ron compared the exported solution against the Challenge,
-    and NanoDa accepted the solution. The complete sandboxed Comparator
-    workflow has not been verified locally. The stock leanchecker process
-    exhausted memory on the full export in this environment.
+    Both compared theorems concern the family z ↦ z^d + c in the complex
+    parameter plane. They require a positive return time and a derivative
+    of modulus less than one. No hypothesis about local connectivity or
+    an orbit itinerary appears in the final statements. The two challenge
+    placeholders specify the targets. The solution uses no placeholders.
+    Local checks cover Lean elaboration, axiom reports and equality of
+    the compiled types. Independent replay and full Comparator acceptance
+    of density have not been established here. The separate ordinary fiber
+    theorem on this branch is outside this configuration.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: GeneralMultibrot.all_multibrot_sets_locally_connected
+    - declaration: MultibrotDensity.density_of_hyperbolicity_general_exponent
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
-    - declaration: Mandelbrot.MLC_general_exponent
+    - declaration: MultibrotDensity.density_of_hyperbolicity
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -158,64 +173,53 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        The project initiator reports that AI produced the entire original
-        mathematical narrative and the Lean formalization, including the
-        assembly and adaptation of earlier work. Third-party source credits
-        remain with their original authors. The earlier models and versions
-        have not been established for this record.
+        AI systems generated the mathematical exposition, proof development
+        and Lean code, including the density and fiber extensions. They used
+        and adapted existing source material credited in the repository.
+        A complete record of the earlier models and versions is unavailable.
       prompting_notes: >-
-        The human initiator, publishing under the handle gombegit,
-        asked the AI to explain difficulties and
-        reconsider the role of quadratic-specific arguments and strong
-        rigidity. They proposed separating one inverse branch from the
-        other d-1, considering a chain of binary splits for d-way branching,
-        and searching for counterexamples to intermediate claims. The AI
-        developed and explored possible interpretations. These suggestions
-        concern the research process. Their influence on the final proof
-        dependencies has not been established.
+        The human initiator gombegit selected the problems, directed the work,
+        asked about obstacles and verification, and chose the publication
+        structure. The human's suggestions during the earlier local
+        connectivity work are documented in the base revision. Their
+        effect on the new arguments has not been established.
     - method: agent
       framework: "OpenAI Codex"
-      models: ["GPT-6"]
       tool_setup: >-
-        Assisted with the Lean version migration, compilation diagnostics and
-        preparation of the Challenge, Solution and metadata for this snapshot.
-        This work included writing Lean arguments, such as the reduction to
-        degrees at least two and an analytic germ lemma using completion.
+        Corrected Lean sources, compiled the new modules against the pinned
+        base, audited axioms, compared theorem types and prepared metadata,
+        documentation and automated verification scripts.
   notes: >-
-    The migration and verification work also used AI. No claim is made that a
-    human wrote the proof text, implemented the Lean proofs by hand or
-    independently checked all mathematical steps.
+    The human initiator is identified by a public handle. There is no claim
+    that the human wrote the proofs or personally verified each argument.
 
 fidelity:
   divergences: >-
-    The compared bounded-orbit formula reproduces the target in the V3
-    manuscript. The formal proof treats infinitely renormalizable parameters
-    in each degree at least two. The
-    correspondence between the proof development and the manuscript is
-    incomplete. No claim of priority or novelty is made.
+    Both statements expand the benchmark definitions of nonescape and
+    of an attracting cycle. They concern the unicritical family only.
+    The conclusion is density in M_d for each integer d at least two.
+    No proof of the conjecture for arbitrary polynomials is claimed.
 
 review:
   status: unchecked
   notes: >-
-    No independent human review is claimed. Internal review mentioned in
-    the original manuscript has not been independently established. Lean
-    builds and automated replay are recorded separately from human review.
+    No independent human review, endorsement or priority claim is made.
+    Local Lean checks and the underlying sources are separately documented.
 
 alignment:
   statements:
-    - source: "GeneralMultibrotLocalConnectivityTheorem.md, proposed theorem"
-      lean: GeneralMultibrot.all_multibrot_sets_locally_connected
+    - source: "Formal Conjectures, Mandelbrot.density_of_hyperbolicity_general_exponent"
+      lean: MultibrotDensity.density_of_hyperbolicity_general_exponent
       module: Solution
       status: formalized
-      note: "Literal bounded-orbit statement. Lean and con-ron checked it against the isolated Challenge."
-
-    - source: "Formal Conjectures, Mandelbrot.MLC_general_exponent"
-      lean: Mandelbrot.MLC_general_exponent
+      note: "Unconditional for every integer degree at least two. The definitions are expanded in the formal statement."
+    - source: "Formal Conjectures, Mandelbrot.density_of_hyperbolicity"
+      lean: MultibrotDensity.density_of_hyperbolicity
       module: Solution
       status: formalized
-      note: "All natural exponents, with the nonescape definition expanded. The local Challenge uses the expanded formula."
+      note: "Quadratic specialization with the same orbit and derivative conditions."
 
 acknowledgements: >-
-  Lean, Mathlib, Tau Ceti, Kaarel Kurik's quadratic formalization and the
-  NoWanderingDomains and Carleson projects. Additional source authors are
-  credited in the Lean files.
+  The Formal Conjectures Authors, Lean, Mathlib, Tau Ceti, Kaarel Kurik's
+  quadratic formalization and the NoWanderingDomains and Carleson projects.
+  See source headers, SOURCES.md and ported/CHANGES.md for additional credits.
