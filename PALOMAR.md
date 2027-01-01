@@ -1,7 +1,9 @@
-# Palomar submission draft
+# Palomar submission checklist
 
-**The metadata template needs human role information before submission.**
-Both target proofs passed the local checks in [the verification record](evidence/checks.log).
+The root [formalization.yaml](formalization.yaml) records the human roles and use
+of AI. Review those commitments before submitting. The [initial GitHub Actions job](evidence/Actions.json)
+and the [local replays](evidence/Replay.log) have separate scopes. See also the
+[export comparison result](evidence/Comparator.json).
 The sandboxed Comparator stopped during dependency resolution because Bubblewrap could not create a mount point on the read-only file system. A second attempt without a build cache stopped at the same point.
 The local checks above ran separately. Palomar verification and registration
 have not taken place.
@@ -36,6 +38,6 @@ bash check-comparator.sh
 The Comparator script adds the toolchain's con-ron and NanoDa to a temporary local configuration and requires both plus Lean to succeed. Palomar runs its own protected checks. An independent local run can help diagnose failures but cannot register the project.
 
 1. Confirm every proof dependency, run the final axiom checks, and retain the comparison logs. Rebuild after each source change. Every tracked Lean file, including tests, needs a `module` header and at most 10,000 physical lines. Exclude generated build outputs.
-2. Complete `formalization.yaml.in`. Enter the human authors and responsible maintainers, actual human and AI roles, source relationships and prior review. Check the proof counts, custom axioms and scope. Revise all provisional text to match the final verified commit. Keep the two intended Challenge placeholders out of proof counts. Rename the completed draft to `formalization.yaml`.
+2. Review `formalization.yaml`, the responsibilities of the human named in both fields, the source credits, AI disclosure and review status. The file ending in `.yaml.in` is an unused template. Retain the distinction between proof checking and human review.
 3. Retain the root `LICENSE` and the corresponding `Apache-2.0` identifier in the metadata. Confirm redistribution rights, preserve third-party notices and document any further modifications.
 4. Recheck the [official policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) and [template](https://github.com/PalomarRegistry/PalomarTemplate). When all checks pass, an authorized submitter can use a public GitHub repository, the full 40-character commit SHA and `comparator.json` at [Palomar](https://submit.palomar-registry.org/).

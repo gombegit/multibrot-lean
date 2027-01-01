@@ -39,8 +39,25 @@ then rechecked the targets with Lake's `--rehash`.
 statement comparison, axiom reports and proof scan. Check the inputs and
 reports with `sha256sum -c evidence/SHA256SUMS` on Linux.
 
-**Independent replay of the two full proof terms is still in progress.**
-The two statements have passed Lean's build, axiom and kernel type checks.
+### GitHub Actions for the first public release
+
+[Check full on 4.37.1](https://github.com/gombegit/multibrot-lean/actions/runs/53148406477/job/164581848794)
+completed successfully on **2027-01-01 at 15:53:40 UTC** for
+[commit d6ba5c2](https://github.com/gombegit/multibrot-lean/commit/d6ba5c29f938a60ec77c20205be10fa5ef6a473f).
+The full job ran [VERIFY/run.sh](VERIFY/run.sh), including the build, axiom audits,
+type comparison and compiled proof scan. [Saved job fields and step outcomes](evidence/Actions.json)
+come from the public GitHub API. This record covers that commit. The proof
+sources and the workflow are unchanged in this documentation update.
+
+### Additional local checks
+
+[Verified con-ron and NanoDa](evidence/Replay.log) accepted the exported solution.
+Con-ron accepted 146,008 declarations including library dependencies and
+confirmed both named targets against the independent Challenge. The standalone
+stock `leanchecker` exhausted memory without returning a verdict on the full
+export. [Lake Comparator](evidence/Comparator.json) accepted both the statement
+comparison and the axiom check on the supplied exports. Bubblewrap could not
+start the sandboxed kernel, so the complete Comparator run did not pass.
 
 Some Lean source comments retain status labels and digests from earlier
 drafts. The release results refer to the files listed in the
@@ -135,7 +152,7 @@ representation for local modules during export. Lean's own
 `LeanExport.dumpEnv` writes the proof terms. The checkers and their
 axiom policy are unchanged. The standard and alternate drivers produced
 byte-identical Challenge exports and the same SHA-256 digest for the
-four low-degree and equivalence declarations. Full replay remains in progress.
+four low-degree and equivalence declarations. The full local export used the same dependency traversal with a preallocated expression index and an explicit final flush.
 
 When disk space is limited, set `REPLAY_STREAM=1` to compress the export
 using zstd and feed the decompressed bytes to leanchecker and NanoDa.
@@ -185,8 +202,8 @@ work remain in place. No independent human review of every step is claimed.
 This project is distributed under the [Apache License, Version 2.0](LICENSE).
 Third-party authors retain their credits and licence notices. See
 [the porting record](ported/CHANGES.md) and [sources](SOURCES.md).
-Public author and maintainer metadata are pending. The optional
-[Palomar checklist](PALOMAR.md) and formalization.yaml.in are drafts.
+See [the project metadata](formalization.yaml) and the [Palomar checklist](PALOMAR.md).
+The file ending in `.yaml.in` is an unused template.
 
 ## 日本語
 
@@ -195,9 +212,10 @@ Public author and maintainer metadata are pending. The optional
 軌道が無限遠に逃げないという定義では、次数0・1を含む全自然数版も検証しました。
 
 Lean 4.37.1 で両定理の証明、使用公理、問題文との型の一致を確認し、
-証明項の再検査は進行中です。
+con-ron と NanoDa による証明項の再検査にも成功しました。標準版 leanchecker による全証明の再検査はメモリ不足で判定に至りませんでした。
+初回公開版 `d6ba5c2` は日本時間 2027 年 1 月 2 日 00:53:40 に GitHub Actions の [Check full on 4.37.1](evidence/Actions.json) に合格しました。
 `Challenge.lean` の2か所の仮証明は照合する問題文だけにあり、証明に読み込まれません。
-この環境ではファイルシステムが読み取り専用で、隔離版 Comparator は Bubblewrap による環境準備中に停止しました。Palomar には未申請です。
+書き出したデータに対し Comparator の命題・公理の照合が成功しました。隔離環境を起動できず、Comparator 全体は未完了です。
 
 発起人は AI に難所を説明させ、二次の場合に固有の条件や強い剛性の必要性を問い直しました。
 また、逆枝を一つと残りに分ける案、$d$ 分岐を二分岐の連鎖で扱う案、中間命題の反例を探す案を提案しました。

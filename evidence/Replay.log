@@ -1,0 +1,22 @@
+Separate checks of the two solution theorems, Lean 4.37.1
+The theorem and proof sources match commit d6ba5c29f938a60ec77c20205be10fa5ef6a473f.
+The full proof export used a local driver with a preallocated expression index,
+LeanExport.dumpConstant, a final root check and explicit output flush.
+These are checks of the exported files, separate from the GitHub Actions run.
+75e9e7fc3a86a609fc5c1afed66bc8e0db2c1683b49fd9f2334caf7ba13a4dff  proof.ndjson
+f3b4a3224bd09f7d3f0c6b4ede51e02ab925b36c2d3d5ce65e11cc5da84c0c79  challenge.ndjson
+
+Command: con-ron --verified --jobs=1 --compare challenge.ndjson proof.ndjson
+con-ron: accepted 11316 declarations, 2 axioms justified by the solution proof.ndjson (146008 declarations accepted) (--verified)
+con-ron: theorem GeneralMultibrot.all_multibrot_sets_locally_connected justified by the solution
+con-ron: theorem Mandelbrot.MLC_general_exponent justified by the solution
+Elapsed seconds: 260 Peak RSS (KiB): 2015448 System OOMs during run: 0 Exit code: 0
+
+Command: nanoda_bin one.json
+Elapsed seconds: 725 Peak RSS (KiB): 2962436 System OOMs during run: 0 Exit code: 0
+
+NanoDa used one thread. Only propext, Classical.choice and Quot.sound were permitted.
+An unpermitted axiom was configured as a hard failure.
+Stock leanchecker --from-export proof.ndjson ran out of memory (exit 137).
+Lake Comparator accepted both statements and the axiom check on the exports.
+The sandbox could not start the kernel. The overall Comparator result was failure.

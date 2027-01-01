@@ -1,0 +1,121 @@
+{
+  "id": 164581848794,
+  "run_id": 53148406477,
+  "workflow_name": "Lean verification",
+  "head_branch": "main",
+  "run_attempt": 1,
+  "head_sha": "d6ba5c29f938a60ec77c20205be10fa5ef6a473f",
+  "url": "https://api.github.com/repos/gombegit/multibrot-lean/actions/jobs/164581848794",
+  "html_url": "https://github.com/gombegit/multibrot-lean/actions/runs/53148406477/job/164581848794",
+  "status": "completed",
+  "conclusion": "success",
+  "started_at": "2027-01-01T13:58:33Z",
+  "completed_at": "2027-01-01T15:53:40Z",
+  "name": "Check full on 4.37.1",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2027-01-01T13:58:34Z",
+      "completed_at": "2027-01-01T13:58:34Z"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2027-01-01T13:58:34Z",
+      "completed_at": "2027-01-01T13:58:36Z"
+    },
+    {
+      "name": "Report source revision",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2027-01-01T13:58:36Z",
+      "completed_at": "2027-01-01T13:58:36Z"
+    },
+    {
+      "name": "Check imports and compare the theorem headers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2027-01-01T13:58:36Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check the reduction to degrees at least two and replay the proof terms",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 5,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check and replay the attracting case and parameter classification",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 6,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check two cases of local connectedness and conditional reductions",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 7,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check selected intermediate results",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check the repairs from the initial migration",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 9,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Check the degree reduction and global connectedness",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 10,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T13:58:38Z"
+    },
+    {
+      "name": "Build the full development and audit the final theorems",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2027-01-01T13:58:38Z",
+      "completed_at": "2027-01-01T15:53:38Z"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2027-01-01T15:53:38Z",
+      "completed_at": "2027-01-01T15:53:38Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2027-01-01T15:53:38Z",
+      "completed_at": "2027-01-01T15:53:38Z"
+    }
+  ]
+}
